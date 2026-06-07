@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan de Estudio — Matemáticas para los Datos · UFV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ══════════════════════════════════
+       DESIGN TOKENS — unrespiro system
+    ══════════════════════════════════ */
+    :root {
+      --black:    #000000;
+      --ink-900:  #0A0A0B;
+      --ink-850:  #121214;
+      --ink-800:  #1A1A1C;
+      --ink-700:  #232326;
+      --ink-600:  #2C2C30;
+      --ink-500:  #3A3A3F;
+      --ink-400:  #5A5A60;
+
+      --white:  #FFFFFF;
+      --text-1: #FFFFFF;
+      --text-2: #A7A7AD;
+      --text-3: #76767C;
+      --text-4: #555559;
+
+      --green-glow: #3DEB95;
+      --green:      #30DA8A;
+      --green-600:  #21B871;
+      --green-100:  rgba(48,218,138,0.14);
+      --green-200:  rgba(48,218,138,0.26);
+
+      --red:     #FC2A52;
+      --red-100: rgba(252,42,82,0.14);
+      --red-200: rgba(252,42,82,0.28);
+
+      --gold:     #F1B545;
+      --gold-100: rgba(241,181,69,0.14);
+
+      --blue:     #6B7AFF;
+      --blue-100: rgba(107,122,255,0.14);
+
+      --surface-sheet:       var(--ink-850);
+      --surface-card:        var(--ink-800);
+      --surface-card-raised: var(--ink-700);
+
+      --border-subtle:  rgba(255,255,255,0.06);
+      --border-default: rgba(255,255,255,0.10);
+      --border-strong:  var(--ink-500);
+
+      --shadow-card:  0 1px 0 rgba(255,255,255,0.03) inset, 0 8px 24px rgba(0,0,0,0.45);
+      --shadow-sheet: 0 -8px 40px rgba(0,0,0,0.6);
+      --glow-green:   0 0 28px rgba(48,218,138,0.5);
+      --glow-green-soft: 0 0 60px rgba(48,218,138,0.18);
+
+      --font-display: 'Archivo', system-ui, sans-serif;
+      --font-ui:      -apple-system, BlinkMacSystemFont, 'Hanken Grotesk', system-ui, sans-serif;
+      --font-mono:    ui-monospace, 'SF Mono', Menlo, monospace;
+
+      --gutter:   20px;
+      --grid-gap: 12px;
+
+      --radius-sm:   10px;
+      --radius-md:   16px;
+      --radius-lg:   22px;
+      --radius-xl:   28px;
+      --radius-pill: 999px;
+
+      --ease-standard: cubic-bezier(0.22,0.61,0.36,1);
+      --ease-spring:   cubic-bezier(0.34,1.56,0.64,1);
+      --dur-fast: 120ms;
+      --dur-base: 220ms;
+      --dur-slow: 420ms;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--text-1);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--ink-600); border-radius: 99px; }
+
+    /* ══ HEADER ══ */
+    header {
+      background: rgba(0,0,0,0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-brand h1 {
+      font-family: var(--font-display);
+      font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--white);
+    }
+    .header-brand h1 span { color: var(--green); }
+    .header-brand p { font-size: 11px; color: var(--text-4); font-weight: 500; margin-top: 2px; }
+
+    .progress-bar-wrap { flex: 1; min-width: 160px; max-width: 260px; }
+    .progress-label {
+      display: flex; justify-content: space-between;
+      font-size: 10px; font-weight: 700; color: var(--text-4);
+      text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 7px;
+    }
+    .progress-label span:last-child { color: var(--green); font-variant-numeric: tabular-nums; }
+    .progress-track { background: var(--ink-600); border-radius: var(--radius-pill); height: 4px; overflow: hidden; }
+    .progress-fill  { height: 100%; background: linear-gradient(90deg, var(--green), var(--green-glow)); border-radius: var(--radius-pill); transition: width 0.6s var(--ease-standard); }
+
+    .exam-chip {
+      background: var(--ink-800); border: 1px solid var(--border-default);
+      border-radius: var(--radius-pill); padding: 8px 16px;
+      font-size: 12px; font-weight: 700; color: var(--text-1);
+      display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    }
+    .exam-chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px rgba(241,181,69,0.7); flex-shrink: 0; }
+
+    /* ══ MAIN ══ */
+    main {
+      padding: 28px 32px;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: flex; flex-direction: column; gap: 32px;
+    }
+
+    .section-header {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; color: var(--text-4);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px;
+    }
+    .section-header::after { content: ''; flex: 1; height: 1px; background: var(--border-subtle); }
+
+    /* ══ STATS ROW ══ */
+    .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: var(--grid-gap); }
+    .stat-card {
+      background: var(--surface-card); border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 18px 20px;
+    }
+    .stat-label  { font-size: 10px; font-weight: 700; color: var(--text-4); text-transform: uppercase; letter-spacing: 0.07em; }
+    .stat-number { font-family: var(--font-display); font-size: 36px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 6px 0 4px; }
+    .stat-footer { font-size: 12px; color: var(--text-4); }
+    .c-green { color: var(--green); }
+    .c-gold  { color: var(--gold); }
+    .c-white { color: var(--white); }
+
+    /* ══ TOOLS LAYOUT ══ */
+    .tools-layout { display: grid; grid-template-columns: 340px 1fr; gap: var(--grid-gap); align-items: start; }
+    .tools-right  { display: flex; flex-direction: column; gap: var(--grid-gap); }
+
+    /* ══ POMODORO ══ */
+    .pomodoro-card {
+      background: var(--surface-card); border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl); box-shadow: var(--shadow-card);
+      padding: 16px 18px 0; position: relative; overflow: hidden;
+      transition: box-shadow 0.7s var(--ease-standard);
+    }
+    .pomo-glow {
+      position: absolute !important; top: -60px; left: 50%; transform: translateX(-50%);
+      width: 320px; height: 220px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(48,218,138,0.13) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    .pomodoro-card > *:not(.pomo-glow) { position: relative; z-index: 1; }
+
+    .pomo-modes {
+      display: flex; background: var(--ink-700); border-radius: var(--radius-pill);
+      padding: 3px; margin-bottom: 14px;
+    }
+    .pomo-mode-btn {
+      flex: 1; padding: 7px 8px; border-radius: var(--radius-pill); border: none;
+      background: transparent; color: var(--text-4);
+      font-size: 11px; font-weight: 700; font-family: var(--font-ui);
+      cursor: pointer; text-align: center; white-space: nowrap;
+      transition: background var(--dur-base) var(--ease-standard), color var(--dur-fast);
+      letter-spacing: 0.02em; text-transform: uppercase;
+    }
+    .pomo-mode-btn.active { background: var(--ink-800); color: var(--text-1); box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+    .pomo-mode-btn:disabled { cursor: not-allowed; opacity: 0.5; }
+
+    .pomo-ring-wrap {
+      display: flex; align-items: center; justify-content: center;
+      position: relative; width: 210px; height: 210px; margin: 0 auto 10px;
+    }
+    .pomo-ring-svg { overflow: visible; }
+    .pomo-ring-svg.active    { filter: drop-shadow(var(--glow-green)); }
+    .pomo-ring-svg.mode-break{ filter: drop-shadow(0 0 20px rgba(241,181,69,0.5)); }
+    .pomo-ring-svg.mode-long { filter: drop-shadow(0 0 20px rgba(107,122,255,0.5)); }
+
+    .pomo-ring-bg   { fill: none; stroke: var(--ink-600); stroke-width: 11; }
+    .pomo-ring-fill {
+      fill: none; stroke: var(--green); stroke-width: 11; stroke-linecap: round;
+      transform: rotate(-90deg); transform-origin: 50% 50%;
+      transition: stroke-dashoffset 1.05s linear, stroke var(--dur-base);
+    }
+    .pomo-ring-fill.mode-break { stroke: var(--gold); }
+    .pomo-ring-fill.mode-long  { stroke: var(--blue); }
+
+    .pomo-ring-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .pomo-time {
+      font-family: var(--font-display);
+      font-size: 46px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+    .pomo-mode-lbl  { font-size: 11px; font-weight: 700; color: var(--text-4); text-transform: uppercase; letter-spacing: 0.06em; }
+    .pomo-cycle-lbl { font-size: 11px; color: var(--text-4); margin-top: 4px; }
+
+    .pomo-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; }
+    .pomo-dot  {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--ink-600);
+      transition: background var(--dur-base), box-shadow var(--dur-base), transform var(--dur-base) var(--ease-spring);
+    }
+    .pomo-dot.done   { background: var(--green); }
+    .pomo-dot.active { background: var(--green); box-shadow: 0 0 10px rgba(48,218,138,0.7); transform: scale(1.2); }
+
+    .pomo-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; }
+    .pomo-ctrl {
+      border: none; cursor: pointer; font-family: var(--font-ui);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform var(--dur-fast) var(--ease-spring), opacity var(--dur-fast);
+    }
+    .pomo-ctrl:active { transform: scale(0.92); }
+    .pomo-ctrl-primary {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: var(--green); color: var(--black); font-size: 22px;
+      box-shadow: var(--glow-green);
+      transition: background var(--dur-fast), box-shadow var(--dur-base), transform var(--dur-fast) var(--ease-spring);
+    }
+    .pomo-ctrl-primary:hover { background: var(--green-glow); }
+    .pomo-ctrl-primary.paused { box-shadow: none; background: var(--ink-700); color: var(--green); border: 1px solid var(--green-200); }
+    .pomo-ctrl-secondary {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--ink-700); color: var(--text-3); font-size: 17px;
+      border: 1px solid var(--border-default);
+    }
+    .pomo-ctrl-secondary:hover { color: var(--text-1); border-color: var(--border-strong); }
+
+    .pomo-stats-bar {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      border-top: 1px solid var(--border-subtle);
+      margin: 0 -18px;
+    }
+    .pomo-stat { padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; border-right: 1px solid var(--border-subtle); }
+    .pomo-stat:last-child { border-right: none; }
+    .pomo-stat-val { font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--text-1); }
+    .pomo-stat-val.green { color: var(--green); }
+    .pomo-stat-val.gold  { color: var(--gold); }
+    .pomo-stat-lbl { font-size: 10px; font-weight: 700; color: var(--text-4); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* ══ STREAK CARD ══ */
+    .streak-card {
+      background: var(--surface-card); border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+      padding: 18px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px;
+    }
+    .streak-item { display: flex; flex-direction: column; gap: 2px; }
+    .streak-val  { font-family: var(--font-display); font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .streak-lbl  { font-size: 10px; font-weight: 700; color: var(--text-4); text-transform: uppercase; letter-spacing: 0.06em; }
+    .streak-sub  { font-size: 11px; color: var(--text-4); margin-top: 1px; }
+
+    /* ══ SESSION LOG ══ */
+    .session-log {
+      background: var(--surface-card); border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden;
+    }
+    .session-log-header {
+      padding: 14px 18px 12px; border-bottom: 1px solid var(--border-subtle);
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .session-log-header h3 { font-size: 13px; font-weight: 700; color: var(--text-1); }
+    .session-log-header p  { font-size: 11px; color: var(--text-4); }
+    .session-log-body  { max-height: 200px; overflow-y: auto; }
+    .session-log-empty { padding: 24px 18px; text-align: center; font-size: 13px; color: var(--text-4); line-height: 1.6; }
+    .session-row {
+      display: flex; align-items: center; gap: 11px;
+      padding: 10px 18px; border-bottom: 1px solid var(--border-subtle);
+      transition: background var(--dur-fast);
+    }
+    .session-row:last-child { border-bottom: none; }
+    .session-row:hover { background: var(--ink-700); }
+    .s-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--green); box-shadow: 0 0 6px rgba(48,218,138,0.5); }
+    .s-dot.break { background: var(--gold); box-shadow: 0 0 6px rgba(241,181,69,0.4); }
+    .s-text { flex: 1; font-size: 12px; color: var(--text-2); }
+    .s-time { font-size: 11px; color: var(--text-4); font-family: var(--font-mono); white-space: nowrap; }
+
+    /* ══ CALENDAR ══ */
+    .calendar-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: var(--grid-gap); }
+    .day-card {
+      background: var(--surface-card); border: 1px solid var(--border-default);
+      border-radius: var(--radius-md); padding: 12px 11px 14px;
+      cursor: pointer; position: relative; min-height: 86px; user-select: none;
+      transition: border-color var(--dur-base), transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base);
+    }
+    .day-card:hover    { border-color: var(--border-strong); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.55); }
+    .day-card.active   { border-color: var(--green); box-shadow: 0 0 0 1px var(--green-600), var(--glow-green-soft); }
+    .day-card.done     { border-color: rgba(48,218,138,0.3); background: rgba(48,218,138,0.05); }
+    .day-card.exam-day { border-color: rgba(241,181,69,0.4); background: rgba(241,181,69,0.06); }
+    .day-card.today-card { border-color: rgba(255,255,255,0.18); }
+
+    .day-weekday { font-size: 9px; font-weight: 700; color: var(--text-4); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
+    .day-num     { font-family: var(--font-display); font-size: 22px; font-weight: 800; line-height: 1; color: var(--text-1); margin-bottom: 6px; }
+    .day-card.done       .day-num { color: var(--green); }
+    .day-card.today-card .day-num { color: var(--white); }
+    .day-card.exam-day   .day-num { color: var(--gold); }
+
+    .day-chip {
+      display: inline-flex; font-size: 9px; font-weight: 700;
+      padding: 2px 7px; border-radius: var(--radius-pill);
+      text-transform: uppercase; letter-spacing: 0.05em;
+      background: var(--ink-600); color: var(--text-4); white-space: nowrap; margin-bottom: 6px;
+    }
+    .day-card.done       .day-chip { background: var(--green-100); color: var(--green); }
+    .day-card.today-card .day-chip { background: rgba(255,255,255,0.1); color: var(--text-2); }
+    .day-card.exam-day   .day-chip { background: var(--gold-100); color: var(--gold); }
+    .day-card.active     .day-chip { background: var(--green-100); color: var(--green); }
+
+    .day-topic { font-size: 11px; font-weight: 600; color: var(--text-2); line-height: 1.3; margin-bottom: 1px; }
+    .day-sub   { font-size: 10px; color: var(--text-4); line-height: 1.3; }
+    .day-progress { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--ink-600); border-radius: 0 0 var(--radius-md) var(--radius-md); overflow: hidden; }
+    .day-progress-fill { height: 100%; background: var(--green); transition: width 0.4s var(--ease-standard); }
+    .day-done-icon { position: absolute; top: 9px; right: 9px; font-size: 11px; display: none; }
+    .day-card.done .day-done-icon { display: block; }
+
+    .legend { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-4); }
+    .legend-dot  { width: 8px; height: 8px; border-radius: 3px; flex-shrink: 0; }
+
+    /* ══ DETAIL PANEL ══ */
+    .detail-panel {
+      background: var(--surface-sheet); border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl); box-shadow: var(--shadow-sheet);
+      overflow: hidden; display: none;
+    }
+    .detail-panel.visible { display: block; }
+    .detail-header {
+      padding: 22px 26px 18px; border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .detail-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-1); }
+    .detail-meta  { font-size: 13px; color: var(--text-3); margin-top: 4px; }
+    .detail-time  {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; color: var(--green); margin-top: 8px;
+      background: var(--green-100); border: 1px solid var(--green-200);
+      padding: 4px 10px; border-radius: var(--radius-pill);
+    }
+    .detail-actions { display: flex; gap: 8px; align-items: flex-start; flex-shrink: 0; }
+    .det-btn {
+      padding: 9px 18px; border-radius: var(--radius-pill); border: none;
+      font-size: 13px; font-weight: 700; font-family: var(--font-ui); cursor: pointer;
+      transition: transform var(--dur-fast) var(--ease-spring), opacity var(--dur-fast);
+    }
+    .det-btn:active { transform: scale(0.95); }
+    .det-btn-done   { background: var(--green); color: var(--black); }
+    .det-btn-done:hover { background: var(--green-glow); }
+    .det-btn-undone { background: var(--ink-600); color: var(--text-2); border: 1px solid var(--border-default); }
+    .det-btn-close  {
+      background: var(--ink-700); color: var(--text-3); border: 1px solid var(--border-default);
+      width: 38px; height: 38px; padding: 0; border-radius: 50%; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .det-btn-close:hover { color: var(--text-1); }
+
+    .detail-body { display: grid; grid-template-columns: 1fr 1fr; }
+    .detail-section { padding: 20px 26px; }
+    .detail-section + .detail-section { border-left: 1px solid var(--border-subtle); }
+    .detail-section-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-4); margin-bottom: 14px; }
+
+    .task-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .task-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--ink-700); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 12px 14px; cursor: pointer;
+      transition: border-color var(--dur-base), background var(--dur-base);
+    }
+    .task-item:hover { border-color: var(--border-default); }
+    .task-item.checked { border-color: rgba(48,218,138,0.3); background: rgba(48,218,138,0.05); }
+    .task-check {
+      width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--ink-500);
+      flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center;
+      transition: background var(--dur-base), border-color var(--dur-base);
+    }
+    .task-item.checked .task-check { background: var(--green); border-color: var(--green); }
+    .task-item.checked .task-check::after { content:'✓'; font-size: 10px; color: var(--black); font-weight: 900; }
+    .task-content { flex: 1; min-width: 0; }
+    .task-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
+    .prio-chip { font-size: 9px; font-weight: 700; padding: 3px 8px; border-radius: var(--radius-pill); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+    .prio-1 { background: var(--red-100);  color: var(--red);  border: 1px solid var(--red-200); }
+    .prio-2 { background: var(--gold-100); color: var(--gold); border: 1px solid rgba(241,181,69,0.25); }
+    .prio-3 { background: var(--green-100);color: var(--green);border: 1px solid var(--green-200); }
+    .time-chip { font-size: 10px; color: var(--text-4); background: var(--ink-600); border: 1px solid var(--border-subtle); padding: 3px 8px; border-radius: var(--radius-pill); white-space: nowrap; font-family: var(--font-mono); }
+    .task-text { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+    .task-item.checked .task-text { color: var(--text-4); text-decoration: line-through; }
+
+    .file-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .file-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-3); padding: 10px 12px; background: var(--ink-700); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
+    .file-icon { font-size: 14px; flex-shrink: 0; }
+    .file-tag  { margin-left: auto; font-size: 9px; font-weight: 700; padding: 3px 9px; border-radius: var(--radius-pill); white-space: nowrap; }
+    .tag-teoria     { background: var(--blue-100); color: var(--blue); }
+    .tag-ejercicios { background: var(--gold-100); color: var(--gold); }
+    .tag-soluciones { background: var(--green-100);color: var(--green); }
+    .tag-practico   { background: rgba(251,146,60,0.14); color: #FB923C; }
+
+    .tip-block { background: rgba(48,218,138,0.06); border: 1px solid var(--green-200); border-radius: var(--radius-md); padding: 13px 15px; font-size: 13px; color: var(--text-3); margin-top: 14px; line-height: 1.65; }
+    .tip-block strong { color: var(--green); }
+
+    /* ══ STRATEGY ══ */
+    .recs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--grid-gap); }
+    .rec-card  { background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 20px; }
+    .rec-icon  { font-size: 22px; margin-bottom: 10px; display: block; }
+    .rec-card h3 { font-size: 13px; font-weight: 700; color: var(--text-1); margin-bottom: 8px; }
+    .rec-card p  { font-size: 12px; color: var(--text-3); line-height: 1.65; }
+    .rec-card p strong { color: var(--green); }
+
+    footer { text-align: center; padding: 20px; font-size: 11px; color: var(--text-4); border-top: 1px solid var(--border-subtle); letter-spacing: 0.03em; }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 1040px) { .tools-layout { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 960px) {
+      .tools-layout { grid-template-columns: 1fr; }
+      .calendar-grid { grid-template-columns: repeat(5,1fr); }
+      .stats-row { grid-template-columns: repeat(2,1fr); }
+      .recs-grid { grid-template-columns: 1fr 1fr; }
+      .detail-body { grid-template-columns: 1fr; }
+      .detail-section + .detail-section { border-left: none; border-top: 1px solid var(--border-subtle); }
+    }
+    @media (max-width: 620px) {
+      main { padding: 16px; gap: 24px; }
+      header { padding: 14px 16px; }
+      .calendar-grid { grid-template-columns: repeat(3,1fr); }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .recs-grid { grid-template-columns: 1fr; }
+      .progress-bar-wrap { max-width: 100%; width: 100%; order: 3; flex: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════ HEADER ════ -->
+<header>
+  <div class="header-brand">
+    <h1>Matemáticas <span>para los Datos</span></h1>
+    <p>UFV · 2024-25 · Plan de estudio de Marco</p>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-label"><span>Progreso general</span><span id="pct">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+  <div class="exam-chip"><div class="exam-chip-dot"></div>Examen · <strong>15 jun</strong></div>
+</header>
+
+<main>
+
+  <!-- ════ STATS ════ -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Días restantes</div>
+      <div class="stat-number c-green" id="statDaysLeft">—</div>
+      <div class="stat-footer">para el examen</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Días completados</div>
+      <div class="stat-number c-white" id="statDone">0</div>
+      <div class="stat-footer">sesiones terminadas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Tareas</div>
+      <div class="stat-number c-white" id="statTasks">0</div>
+      <div class="stat-footer">marcadas como hechas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Temas</div>
+      <div class="stat-number c-gold">5</div>
+      <div class="stat-footer">en el temario</div>
+    </div>
+  </div>
+
+  <!-- ════ HERRAMIENTAS DE ESTUDIO ════ -->
+  <div>
+    <div class="section-header">⏱ Herramientas de estudio</div>
+    <div class="tools-layout">
+
+      <!-- POMODORO -->
+      <div class="pomodoro-card" id="pomodoroCard">
+        <div class="pomo-glow"></div>
+
+        <div class="pomo-modes">
+          <button class="pomo-mode-btn active" data-mode="focus" onclick="setPomoMode(this)">Foco · 45 min</button>
+          <button class="pomo-mode-btn" data-mode="short" onclick="setPomoMode(this)">Pausa · 10 min</button>
+          <button class="pomo-mode-btn" data-mode="long"  onclick="setPomoMode(this)">Larga · 20 min</button>
+        </div>
+
+        <div class="pomo-ring-wrap">
+          <svg class="pomo-ring-svg" id="pomoSvg" width="210" height="210" viewBox="0 0 210 210">
+            <circle class="pomo-ring-bg"   cx="105" cy="105" r="90"/>
+            <circle class="pomo-ring-fill" id="pomoFill" cx="105" cy="105" r="90"
+              stroke-dasharray="565.5" stroke-dashoffset="0"/>
+          </svg>
+          <div class="pomo-ring-center">
+            <div class="pomo-time"      id="pomoTime">45:00</div>
+            <div class="pomo-mode-lbl"  id="pomoLabel">Sesión de foco</div>
+            <div class="pomo-cycle-lbl" id="pomoCycle">Sesión 1 de 4</div>
+          </div>
+        </div>
+
+        <div class="pomo-dots" id="pomoDots">
+          <div class="pomo-dot active"></div>
+          <div class="pomo-dot"></div>
+          <div class="pomo-dot"></div>
+          <div class="pomo-dot"></div>
+        </div>
+
+        <div class="pomo-controls">
+          <button class="pomo-ctrl pomo-ctrl-secondary" onclick="resetPomo()" title="Reiniciar">↺</button>
+          <button class="pomo-ctrl pomo-ctrl-primary paused" id="pomoPlay" onclick="togglePomo()">▶</button>
+          <button class="pomo-ctrl pomo-ctrl-secondary" onclick="skipPomo()" title="Saltar">⏭</button>
+        </div>
+
+        <div class="pomo-stats-bar">
+          <div class="pomo-stat"><div class="pomo-stat-val green" id="pomoDayTime">0min</div><div class="pomo-stat-lbl">Hoy</div></div>
+          <div class="pomo-stat"><div class="pomo-stat-val" id="pomoTotalTime">0h</div><div class="pomo-stat-lbl">Total</div></div>
+          <div class="pomo-stat"><div class="pomo-stat-val gold" id="pomoCount">0</div><div class="pomo-stat-lbl">Pomodoros</div></div>
+        </div>
+      </div>
+
+      <!-- DERECHA -->
+      <div class="tools-right">
+
+        <div class="streak-card">
+          <div class="streak-item">
+            <div class="streak-val c-gold" id="streakDays">0</div>
+            <div class="streak-lbl">Racha</div>
+            <div class="streak-sub">días consecutivos</div>
+          </div>
+          <div class="streak-item">
+            <div class="streak-val c-green" id="totalHours">0h</div>
+            <div class="streak-lbl">Acumulado</div>
+            <div class="streak-sub">tiempo total</div>
+          </div>
+          <div class="streak-item">
+            <div class="streak-val c-white" id="avgToday">0min</div>
+            <div class="streak-lbl">Media hoy</div>
+            <div class="streak-sub">por sesión</div>
+          </div>
+          <div class="streak-item">
+            <div class="streak-val c-green" id="allPomodoros">0</div>
+            <div class="streak-lbl">Total</div>
+            <div class="streak-sub">pomodoros</div>
+          </div>
+        </div>
+
+        <div class="session-log">
+          <div class="session-log-header">
+            <h3>Registro de sesiones</h3>
+            <p id="logDate">—</p>
+          </div>
+          <div class="session-log-body" id="logBody">
+            <div class="session-log-empty" id="logEmpty">Aún no hay sesiones hoy.<br>¡Arranca el primer pomodoro! 🍅</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ CALENDARIO ════ -->
+  <div>
+    <div class="section-header">📅 Calendario · 1–15 junio</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Esencial — hazlo primero</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>Importante — si puedes</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Bonus — si hay tiempo</div>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </div>
+
+  <!-- ════ PANEL DETALLE ════ -->
+  <div class="detail-panel" id="detailPanel">
+    <div class="detail-header">
+      <div>
+        <div class="detail-title" id="dpTitle"></div>
+        <div class="detail-meta"  id="dpMeta"></div>
+        <div class="detail-time">⏱ <span id="dpTimeVal"></span></div>
+      </div>
+      <div class="detail-actions">
+        <button class="det-btn det-btn-done" id="btnDone" onclick="toggleDayDone()">✓ Marcar completado</button>
+        <button class="det-btn det-btn-close" onclick="closePanel()">✕</button>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-section">
+        <div class="detail-section-title">Tareas del día · por prioridad ↓</div>
+        <ul class="task-list" id="dpTasks"></ul>
+        <div class="tip-block" id="dpTip"></div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Archivos a usar</div>
+        <ul class="file-list" id="dpFiles"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ESTRATEGIA ════ -->
+  <div>
+    <div class="section-header">💡 Estrategia de estudio</div>
+    <div class="recs-grid">
+      <div class="rec-card"><span class="rec-icon">⏱</span><h3>Pomodoro adaptado</h3><p>Bloques de <strong>45 min</strong> + 10 min de pausa. Cada sesión = 2–3 bloques. Apaga el móvil durante los bloques.</p></div>
+      <div class="rec-card"><span class="rec-icon">🔴</span><h3>Prioridades primero</h3><p>Las tareas <strong>esenciales</strong> están al inicio del día. Si el tiempo escasea, completa al menos esas: son las que más aparecen en examen.</p></div>
+      <div class="rec-card"><span class="rec-icon">📝</span><h3>Teoría activa</h3><p>Lee con bolígrafo en mano. Escribe fórmulas de tu mano — no subrayes. Luego aplica inmediatamente en ejercicios.</p></div>
+      <div class="rec-card"><span class="rec-icon">❌</span><h3>Cuaderno de errores</h3><p>Anota cada fallo con su causa. El día 14 repasa solo ese cuaderno: es tu guía personalizada anti-errores para el examen.</p></div>
+      <div class="rec-card"><span class="rec-icon">🔁</span><h3>Repaso espaciado</h3><p>Los días 12–13 son simulacros. <strong>No releas teoría</strong>: resuelve ejercicios mixtos contra el cronómetro para activar la memoria bajo presión.</p></div>
+      <div class="rec-card"><span class="rec-icon">🌙</span><h3>Pre-examen (día 14)</h3><p>Máx. 2 horas de repaso suave. Dormir 8h mejora el rendimiento cognitivo más que 3h de estudio nocturno. <strong>Desconecta.</strong></p></div>
+    </div>
+  </div>
+
+</main>
+<footer>Datos guardados en tu navegador · Marco · UFV Matemáticas para los Datos 2024-25</footer>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  PLAN DATA
+// ══════════════════════════════════════════════════════
+const PLAN = [
+  { day:1,  date:'2026-06-01', label:'Lun 1 jun',  topic:'T1 · Matrices', subtitle:'Teoría + Ejercicios Hoja 1', totalTime:'~4h',
+    tasks:[
+      {text:'Leer teoría de Matrices (T1-MFR.pdf): operaciones, tipos y propiedades principales',time:'1h 30min',priority:1},
+      {text:'[EJERCICIOS — Hoja 1] Operaciones básicas con matrices (suma, producto, transpuesta)',time:'1h 15min',priority:1},
+      {text:'[EJERCICIOS — Hoja 1] Matrices inversas y su cálculo',time:'45min',priority:1},
+      {text:'Corregir Hoja 1 con las soluciones y anotar errores en el cuaderno',time:'20min',priority:1},
+      {text:'Revisar la presentación (T1-ADN.pdf) para reforzar visualmente lo leído',time:'20min',priority:2},
+    ],
+    files:[{name:'T1-Matrices y Determinantes_MFR.pdf',tag:'teoria'},{name:'T1-Presentacion_Matrices y Determinantes_ADN.pdf',tag:'teoria'},{name:'T1 - Ejercicios_Hoja-1_Matrices (2).pdf',tag:'ejercicios'},{name:'T1 - Soluciones-Hoja 1 y 2_revisado (1).pdf',tag:'soluciones'}],
+    tip:'💡 <strong>Tip:</strong> No intentes memorizar todo en la lectura. Entiende el "por qué" de cada operación y pasa rápido a los ejercicios — la práctica es donde se fija el conocimiento.' },
+  { day:2,  date:'2026-06-02', label:'Mar 2 jun',  topic:'T1 · Determinantes', subtitle:'Teoría rápida + Ejercicios Hoja 2', totalTime:'~3h 30min',
+    tasks:[
+      {text:'Leer sección de Determinantes en T1-MFR.pdf: regla de Sarrus, desarrollo por adjuntos y propiedades',time:'45min',priority:1},
+      {text:'[EJERCICIOS — Hoja 2] Cálculo de determinantes por Sarrus (2×2, 3×3)',time:'45min',priority:1},
+      {text:'[EJERCICIOS — Hoja 2] Determinantes por desarrollo de adjuntos en matrices mayores',time:'45min',priority:1},
+      {text:'Corregir Hoja 2 con las soluciones y anotar errores',time:'20min',priority:1},
+      {text:'[EJERCICIOS — Hoja 2] Ejercicios de rango mediante determinantes',time:'30min',priority:2},
+      {text:'Mini-repaso de T1: repasar tu esquema y los errores del día anterior',time:'15min',priority:2},
+    ],
+    files:[{name:'T1 - Ejercicios_Hoja-2_Deteminantes (1).pdf',tag:'ejercicios'},{name:'T1 - Soluciones-Hoja 1 y 2_revisado (1).pdf',tag:'soluciones'},{name:'T1-Matrices y Determinantes_MFR.pdf',tag:'teoria'}],
+    tip:'💡 <strong>Tip:</strong> La regla de Sarrus solo funciona para matrices 3×3. Para mayores, usa siempre desarrollo por la fila o columna con más ceros — es mucho más rápido.' },
+  { day:3,  date:'2026-06-03', label:'Mié 3 jun',  topic:'T2 · Sistemas Ec. Lineales', subtitle:'Teoría + Rouché-Frobenius + Hoja 1', totalTime:'~4h',
+    tasks:[
+      {text:'Leer teoría de SEL (T2-MFR_corr.pdf): método de Gauss-Jordan y Teorema de Rouché-Frobenius',time:'1h',priority:1},
+      {text:'Dibujar el árbol de decisión de Rouché-Frobenius y memorizarlo',time:'20min',priority:1},
+      {text:'[EJERCICIOS — Hoja 1] Sistemas compatibles determinados con Gauss',time:'45min',priority:1},
+      {text:'[EJERCICIOS — Hoja 1] Sistemas compatibles indeterminados — solución paramétrica',time:'45min',priority:1},
+      {text:'Corregir Hoja 1 con las soluciones y anotar errores',time:'20min',priority:1},
+      {text:'Revisar el material para alumnos (T2-MMI) para ver ejemplos adicionales',time:'30min',priority:2},
+    ],
+    files:[{name:'T2-Sistemas de Ecuaciones Lineales_MFR_corr (1).pdf',tag:'teoria'},{name:'T2-Sistemas de Ecuaciones Lineales_MMI_para-alumnos.pdf',tag:'teoria'},{name:'T2 - Ejercicios_T2_SEL_Hoja-01-1 (1).pdf',tag:'ejercicios'},{name:'T2-Soluciones-Hoja 1-1 (1).pdf',tag:'soluciones'}],
+    tip:'💡 <strong>Tip:</strong> El árbol de Rouché-Frobenius es la clave de T2. Aprenderlo bien hoy te da casi la mitad del tema en el examen. Escríbelo en una tarjeta y ponla visible.' },
+  { day:4,  date:'2026-06-04', label:'Jue 4 jun',  topic:'T2 · Hoja 2 + Casos prácticos', subtitle:'Aplicación a economía + consolidación SEL', totalTime:'~4h',
+    tasks:[
+      {text:'[EJERCICIOS — Hoja 2] Sistemas con parámetros — discusión según el valor del parámetro',time:'1h',priority:1},
+      {text:'[EJERCICIOS — Hoja 2] Sistemas incompatibles — identificarlos y justificar',time:'30min',priority:1},
+      {text:'Corregir Hoja 2 con las soluciones',time:'20min',priority:1},
+      {text:'[CASOS PRÁCTICOS] Modelos de equilibrio de mercado (oferta/demanda)',time:'45min',priority:1},
+      {text:'[CASOS PRÁCTICOS] Modelos de producción y consumo interindustrial',time:'45min',priority:2},
+      {text:'Corregir casos prácticos con las soluciones y anotar errores',time:'20min',priority:1},
+      {text:'Repasar errores acumulados de T1 y T2',time:'20min',priority:2},
+    ],
+    files:[{name:'T2 - Ejercicios_T2_SEL_Hoja-02-1 (1).pdf',tag:'ejercicios'},{name:'T2_Casos-practicos-SEL_economia-empresa_v05-1 (1).pdf',tag:'practico'},{name:'T2-Soluciones-Hoja 2-1 (1).pdf',tag:'soluciones'},{name:'T2-Soluciones-Casos prácticos (1).pdf',tag:'soluciones'}],
+    tip:'💡 <strong>Tip:</strong> En los casos prácticos no solo importa el resultado: entiende qué representa económicamente cada variable. Los profesores valoran que interpretes la solución.' },
+  { day:5,  date:'2026-06-05', label:'Vie 5 jun',  topic:'T3 · Espacios Vectoriales', subtitle:'Teoría + dependencia lineal y bases', totalTime:'~4h 30min',
+    tasks:[
+      {text:'Leer T3-Resumen.pdf: subespacio vectorial, dependencia/independencia lineal, base, dimensión',time:'1h',priority:1},
+      {text:'Leer T3-Resumen (otra versión) para afianzar conceptos',time:'30min',priority:2},
+      {text:'[EJERCICIOS — Hoja 1] Comprobar si conjuntos de vectores son linealmente independientes',time:'45min',priority:1},
+      {text:'[EJERCICIOS — Hoja 1] Encontrar una base de un espacio y calcular su dimensión',time:'45min',priority:1},
+      {text:'Corregir Hoja 1 con las soluciones y anotar errores',time:'20min',priority:1},
+      {text:'[EJERCICIOS — Hoja 1] Comprobar si un conjunto es subespacio',time:'30min',priority:2},
+    ],
+    files:[{name:'T3-Resumen.pdf',tag:'teoria'},{name:'T3-Resumen (otra versión).pdf',tag:'teoria'},{name:'Tema 3-Espacios-Vectoriales_Hoja-1 (3).pdf',tag:'ejercicios'},{name:'Tema 3-Espacios-Vectoriales_Hoja-1_Soluciones-BIEN (1).pdf',tag:'soluciones'}],
+    tip:'💡 <strong>Tip:</strong> T3 es el tema más denso conceptualmente. Dependencia lineal e independencia + bases son la mitad del examen de este tema. Domínalos antes que nada.' },
+  { day:6,  date:'2026-06-06', label:'Sáb 6 jun',  topic:'T3 · Hoja 2 + Módulo 3', subtitle:'Cambios de base, coordenadas y ejercicios Mod3', totalTime:'~4h 30min',
+    tasks:[
+      {text:'[EJERCICIOS — Hoja 2] Coordenadas de un vector respecto a una base',time:'45min',priority:1},
+      {text:'[EJERCICIOS — Hoja 2] Cambio de base entre dos bases distintas',time:'45min',priority:1},
+      {text:'Corregir Hoja 2 con las soluciones',time:'20min',priority:1},
+      {text:'[EJERCICIOS Mod3] Rango y base de un subespacio',time:'45min',priority:1},
+      {text:'[EJERCICIOS Mod3] Suma e intersección de subespacios',time:'45min',priority:2},
+      {text:'Corregir Mod3 con las soluciones y anotar errores',time:'20min',priority:1},
+    ],
+    files:[{name:'Tema 3-Espacios-Vectoriales_Hoja-2_corr (2).pdf',tag:'ejercicios'},{name:'Tema 3-Espacios-Vectoriales_Hoja-2_Soluciones (1).pdf',tag:'soluciones'},{name:'Tema 3 - UFV_24-25_MMT_Ejercicios_Mod3 (2).pdf',tag:'ejercicios'},{name:'UFV_24-25_MMT_Soluciones Ejercicios_Mod3 (1).pdf',tag:'soluciones'}],
+    tip:'💡 <strong>Tip:</strong> Sábado = sesión larga de práctica. Los cambios de base son mecánicos una vez que entiendes el concepto: construye la matriz de cambio sistemáticamente, siempre igual.' },
+  { day:7,  date:'2026-06-07', label:'Dom 7 jun',  topic:'T3 · Complementarios', subtitle:'Nivel avanzado + consolidación T3', totalTime:'~3h 30min',
+    tasks:[
+      {text:'[COMPLEMENTARIOS] Aplicación a polinomios y matrices como espacios vectoriales',time:'1h',priority:1},
+      {text:'[COMPLEMENTARIOS] Complemento ortogonal y proyecciones',time:'45min',priority:2},
+      {text:'Corregir complementarios con las soluciones',time:'20min',priority:1},
+      {text:'Mini-repaso T3: esquema propio + cuaderno de errores días 5-6-7',time:'30min',priority:2},
+      {text:'Repaso rápido de errores acumulados T1 y T2 (15 min)',time:'15min',priority:3},
+    ],
+    files:[{name:'Tema 3 - UFV_24-25_MMT_Ejercicios Complementarios_Mod3 (3).pdf',tag:'ejercicios'},{name:'UFV_24-25_MMT_Soluciones Ejercicios Complementarios_Mod3 (1).pdf',tag:'soluciones'}],
+    tip:'💡 <strong>Tip:</strong> Al terminar hoy llevas 3 temas trabajados. Tómate la tarde para descansar — habrás ganado más que si estudias agotado.' },
+  { day:8,  date:'2026-06-08', label:'Lun 8 jun',  topic:'T4 · Aplicaciones Lineales', subtitle:'Teoría + Hoja 1 + intro Cadenas de Markov', totalTime:'~4h 30min',
+    tasks:[
+      {text:'Leer teoría de Aplicaciones Lineales (T4-MFR_mod.pdf): definición, núcleo, imagen, rango e isomorfismos',time:'1h',priority:1},
+      {text:'[EJERCICIOS — Hoja 1] Verificar si una aplicación es lineal',time:'45min',priority:1},
+      {text:'[EJERCICIOS — Hoja 1] Cálculo del núcleo y la imagen',time:'45min',priority:1},
+      {text:'Corregir Hoja 1 con las soluciones y anotar errores',time:'20min',priority:1},
+      {text:'[EJERCICIOS — Hoja 1] Inyectiva, sobreyectiva o isomorfismo',time:'30min',priority:2},
+      {text:'Leer introducción a Cadenas de Markov: concepto de estado estacionario',time:'30min',priority:2},
+    ],
+    files:[{name:'T4-Aplicaciones Lineales_MFR_mod (3).pdf',tag:'teoria'},{name:'T4 - Aplicaciones-Lineales_Hoja-1 (3).pdf',tag:'ejercicios'},{name:'T4 - Soluciones_Tema 4-Aplicaciones-Lineales_Hoja-1 (1).pdf',tag:'soluciones'},{name:'T4-Teoria_Cadena de Markov.pdf',tag:'teoria'}],
+    tip:'💡 <strong>Tip:</strong> El núcleo e imagen son las preguntas rey de T4. Fórmula rápida: dim(Núcleo) + dim(Imagen) = dim(dominio). Úsala siempre para verificar tus resultados.' },
+  { day:9,  date:'2026-06-09', label:'Mar 9 jun',  topic:'T4 · Cadenas de Markov', subtitle:'Teoría completa + práctica de Markov', totalTime:'~3h 30min',
+    tasks:[
+      {text:'Leer en profundidad T4-Teoria_Cadena de Markov.pdf: matrices de transición, distribución estacionaria',time:'45min',priority:1},
+      {text:'[PRÁCTICA Markov] Construir la matriz de transición desde un enunciado de texto',time:'45min',priority:1},
+      {text:'[PRÁCTICA Markov] Calcular la distribución estacionaria: π·P = π con Σπᵢ = 1',time:'45min',priority:1},
+      {text:'[PRÁCTICA Markov] Interpretar el estado estacionario en contexto económico',time:'30min',priority:2},
+      {text:'Repasar errores acumulados de T4 y mini-repaso T1-T3',time:'30min',priority:2},
+      {text:'Inventar 2 problemas propios de Markov modificando los datos de ejemplos resueltos',time:'30min',priority:3},
+    ],
+    files:[{name:'T4-Teoria_Cadena de Markov.pdf',tag:'teoria'},{name:'T4 - Aplicaciones-Lineales_Hoja-1 (3).pdf',tag:'ejercicios'},{name:'T4 - Soluciones_Tema 4-Aplicaciones-Lineales_Hoja-1 (1).pdf',tag:'soluciones'}],
+    tip:'💡 <strong>Tip:</strong> Inventar ejercicios propios es la técnica más potente de consolidación. Coge un problema resuelto, cambia los datos y resuélvelo tú. Lo que puedes generar, lo entiendes de verdad.' },
+  { day:10, date:'2026-06-10', label:'Mié 10 jun', topic:'T5 · Autovalores y Autovectores', subtitle:'Teoría + Hoja 1 (primera parte)', totalTime:'~4h 30min',
+    tasks:[
+      {text:'Leer T5-Autovalores-Autovectores_MFR.pdf: polinomio característico, cálculo de autovalores y autovectores',time:'1h 15min',priority:1},
+      {text:'Memorizar el flujo: det(A-λI)=0 → autovalores → sistemas → autovectores → diagonalización',time:'15min',priority:1},
+      {text:'[EJERCICIOS — Hoja 1] Polinomio característico y autovalores',time:'1h',priority:1},
+      {text:'[EJERCICIOS — Hoja 1] Cálculo de autovectores para cada autovalor',time:'45min',priority:1},
+      {text:'Corregir (parcial) con las soluciones',time:'20min',priority:1},
+    ],
+    files:[{name:'T5-Autovalores-Autovectores_MFR_rev (1).pdf',tag:'teoria'},{name:'T5 - Autovalores-Autovectores_Hoja-1 (2).pdf',tag:'ejercicios'},{name:'T5 - soluciones_Tema 5-Autovalores-Autovectores_Hoja-1 (1).pdf',tag:'soluciones'}],
+    tip:'💡 <strong>Tip:</strong> El proceso siempre es el mismo. Si lo automatizas, T5 se convierte en uno de los temas más agradecidos del examen: mecánico, sin sorpresas.' },
+  { day:11, date:'2026-06-11', label:'Jue 11 jun', topic:'T5 · Diagonalización', subtitle:'Hoja 1 (segunda parte) + cierre temario', totalTime:'~3h 30min',
+    tasks:[
+      {text:'[EJERCICIOS — Hoja 1] Diagonalización completa: construir P y D',time:'1h',priority:1},
+      {text:'[EJERCICIOS — Hoja 1] Comprobar si una matriz es diagonalizable',time:'30min',priority:1},
+      {text:'Corregir todo T5 con las soluciones',time:'20min',priority:1},
+      {text:'Rehacer desde cero los ejercicios de T5 donde hayas fallado (sin mirar solución)',time:'45min',priority:1},
+      {text:'Repaso global rápido de errores de todos los temas',time:'30min',priority:2},
+      {text:'¡Temario completado! Tómate la tarde — date un capricho 🎉',time:'—',priority:3},
+    ],
+    files:[{name:'T5 - Autovalores-Autovectores_Hoja-1 (2).pdf',tag:'ejercicios'},{name:'T5 - soluciones_Tema 5-Autovalores-Autovectores_Hoja-1 (1).pdf',tag:'soluciones'}],
+    tip:'💡 <strong>Tip:</strong> Hoy cierras el temario completo. Rehacer ejercicios fallados (sin mirar) es lo más importante del día — es donde ocurre el aprendizaje real.' },
+  { day:12, date:'2026-06-12', label:'Vie 12 jun', topic:'Repaso T1 + T2', subtitle:'Simulacro — Matrices, Det. y SEL', totalTime:'~3h 30min',
+    tasks:[
+      {text:'[SIMULACRO] 2 ejercicios de operaciones con matrices y determinante 3×3',time:'40min',priority:1},
+      {text:'[SIMULACRO] 1 ejercicio de cálculo de la inversa mediante la matriz adjunta',time:'20min',priority:1},
+      {text:'[SIMULACRO] 2 sistemas de ecuaciones con Rouché-Frobenius: uno con parámetro, uno sin',time:'45min',priority:1},
+      {text:'[SIMULACRO] 1 caso práctico de SEL aplicado a economía',time:'30min',priority:1},
+      {text:'Corregir todo con las soluciones disponibles',time:'20min',priority:1},
+      {text:'Releer cuaderno de errores de T1 y T2 y reforzar puntos débiles',time:'30min',priority:2},
+    ],
+    files:[{name:'T1 - Ejercicios_Hoja-1_Matrices (2).pdf',tag:'ejercicios'},{name:'T1 - Ejercicios_Hoja-2_Deteminantes (1).pdf',tag:'ejercicios'},{name:'T2 - Ejercicios_T2_SEL_Hoja-02-1 (1).pdf',tag:'ejercicios'},{name:'T2_Casos-practicos-SEL_economia-empresa_v05-1 (1).pdf',tag:'practico'}],
+    tip:'💡 <strong>Tip:</strong> Usa el cronómetro hoy: ~20 min por ejercicio, igual que en el examen real. Si no acabas, para, anota dónde te atascaste y sigue. Simula la presión.' },
+  { day:13, date:'2026-06-13', label:'Sáb 13 jun', topic:'Repaso T3 + T4 + T5', subtitle:'Simulacro — EV, Aplic. Lineales y Autovalores', totalTime:'~3h 30min',
+    tasks:[
+      {text:'[SIMULACRO] 2 ejercicios de Espacios Vectoriales: independencia lineal + cambio de base',time:'45min',priority:1},
+      {text:'[SIMULACRO] 1 ejercicio de Aplicaciones Lineales: núcleo, imagen y tipo',time:'30min',priority:1},
+      {text:'[SIMULACRO] 1 problema de Cadena de Markov completo con estado estacionario',time:'30min',priority:1},
+      {text:'[SIMULACRO] 1 ejercicio de diagonalización completa (autovalores → autovectores → P y D)',time:'40min',priority:1},
+      {text:'Corregir todo y revisar cuaderno de errores de T3, T4 y T5',time:'30min',priority:1},
+      {text:'Preparar el material del examen (bolígrafos, calculadora, DNI)',time:'10min',priority:2},
+    ],
+    files:[{name:'Tema 3-Espacios-Vectoriales_Hoja-2_corr (2).pdf',tag:'ejercicios'},{name:'T4 - Aplicaciones-Lineales_Hoja-1 (3).pdf',tag:'ejercicios'},{name:'T5 - Autovalores-Autovectores_Hoja-1 (2).pdf',tag:'ejercicios'}],
+    tip:'💡 <strong>Tip:</strong> Hoy es el último día de práctica intensa. Cuando termines, descansa de verdad. La preparación está hecha — ahora el objetivo es llegar al examen fresco y seguro.' },
+  { day:14, date:'2026-06-14', label:'Dom 14 jun', topic:'🌙 Pre-examen', subtitle:'Repaso suave + descanso — máx. 2 horas', totalTime:'~2h máx.',
+    tasks:[
+      {text:'Repasar tus esquemas-resumen de cada tema (solo los que hiciste tú)',time:'45min',priority:1},
+      {text:'Leer el cuaderno de errores una última vez — identifica los 3 más repetidos',time:'30min',priority:1},
+      {text:'Repasar el árbol de Rouché-Frobenius y el flujo de T5',time:'20min',priority:2},
+      {text:'Preparar lo que llevarás al examen y revisar horario y aula',time:'10min',priority:1},
+      {text:'Cenar bien, desconectar, dormir 8 horas',time:'—',priority:1},
+    ],
+    files:[],
+    tip:'💡 <strong>La ciencia del sueño:</strong> dormir 8h la noche previa mejora el rendimiento cognitivo hasta un 30%. Estudiar de noche antes del examen lo reduce. Confía en tu trabajo de 13 días. <strong>Desconecta.</strong>' },
+  { day:15, date:'2026-06-15', label:'Lun 15 jun', topic:'🎯 ¡EXAMEN FINAL!', subtitle:'Matemáticas para los Datos · UFV', totalTime:'El día grande',
+    tasks:[
+      {text:'Desayunar bien antes del examen — nada de café solo en ayunas',time:'—',priority:1},
+      {text:'Llegar 10 minutos antes al aula',time:'—',priority:1},
+      {text:'Leer el examen completo antes de empezar y estimar tiempos',time:'~5min',priority:1},
+      {text:'Empezar por los ejercicios que mejor controles — genera inercia positiva',time:'—',priority:1},
+      {text:'Revisar las soluciones antes de entregar si te sobra tiempo',time:'—',priority:2},
+    ],
+    files:[],
+    tip:'🏆 <strong>¡Mucha suerte, Marco!</strong> Has trabajado duro 14 días. Confía en tu preparación: respira, lee bien los enunciados y demuestra todo lo que sabes. ¡A por la máxima nota!' },
+];
+
+// ══════════════════════════════════════════════════════
+//  STORAGE
+// ══════════════════════════════════════════════════════
+const STORAGE_KEY = 'mates_datos_plan_v3';
+function loadState() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; } }
+function saveState(s) { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+let state = loadState();
+if (!state.dayDone)        state.dayDone        = {};
+if (!state.tasks)          state.tasks          = {};
+if (!state.sessions)       state.sessions       = [];
+if (!state.totalFocusMins) state.totalFocusMins = 0;
+
+// ══════════════════════════════════════════════════════
+//  POMODORO ENGINE
+// ══════════════════════════════════════════════════════
+const CIRC = 2 * Math.PI * 90;
+const MODES = {
+  focus: { mins:45, label:'Sesión de foco',  svgCls:'' },
+  short: { mins:10, label:'Pausa corta',     svgCls:'mode-break' },
+  long:  { mins:20, label:'Pausa larga',     svgCls:'mode-long' },
+};
+
+let pomo = {
+  mode: 'focus', total: 45*60, remaining: 45*60,
+  running: false, cyclePos: 0, completedTotal: 0, timerID: null,
+};
+pomo.completedTotal = Math.floor((state.totalFocusMins||0) / 45);
+
+function dateKey() {
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function todayFocusMins() {
+  return (state.sessions||[]).filter(s=>s.date===dateKey()&&s.type==='focus').reduce((s,x)=>s+x.mins,0);
+}
+
+function setPomoMode(btn) {
+  if (pomo.running) return;
+  document.querySelectorAll('.pomo-mode-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  pomo.mode = btn.dataset.mode;
+  pomo.total = MODES[pomo.mode].mins * 60;
+  pomo.remaining = pomo.total;
+  const fill = document.getElementById('pomoFill');
+  fill.className = 'pomo-ring-fill' + (MODES[pomo.mode].svgCls ? ' '+MODES[pomo.mode].svgCls : '');
+  document.getElementById('pomoSvg').className = 'pomo-ring-svg';
+  updateDisplay();
+}
+
+function togglePomo() { pomo.running ? pausePomo() : startPomo(); }
+
+function startPomo() {
+  pomo.running = true;
+  const btn = document.getElementById('pomoPlay');
+  btn.textContent = '⏸'; btn.classList.remove('paused');
+  const svg = document.getElementById('pomoSvg');
+  svg.className = 'pomo-ring-svg ' + (MODES[pomo.mode].svgCls || 'active');
+  pomo.timerID = setInterval(tick, 1000);
+}
+
+function pausePomo() {
+  pomo.running = false;
+  clearInterval(pomo.timerID);
+  const btn = document.getElementById('pomoPlay');
+  btn.textContent = '▶'; btn.classList.add('paused');
+  document.getElementById('pomoSvg').className = 'pomo-ring-svg';
+}
+
+function resetPomo() { pausePomo(); pomo.remaining = pomo.total; updateDisplay(); }
+function skipPomo()  { finishSession(false); }
+
+function tick() {
+  pomo.remaining--;
+  if (pomo.remaining <= 0) finishSession(true);
+  else updateDisplay();
+}
+
+function finishSession(completed) {
+  pausePomo();
+  if (completed && pomo.mode === 'focus') {
+    const mins = MODES.focus.mins;
+    state.totalFocusMins = (state.totalFocusMins||0) + mins;
+    const now = new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+    state.sessions.push({date:dateKey(),type:'focus',mins,time:now});
+    saveState(state);
+    pomo.completedTotal++;
+    pomo.cyclePos = (pomo.cyclePos+1) % 4;
+    updateDots(); addLogEntry(false); flashCard(); beep();
+  } else if (completed) {
+    addLogEntry(true); beep();
+  }
+  pomo.remaining = pomo.total;
+  updateDisplay(); renderPomoStats();
+}
+
+function updateDisplay() {
+  const m = Math.floor(pomo.remaining/60), s = pomo.remaining%60;
+  document.getElementById('pomoTime').textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  const offset = CIRC * (1 - pomo.remaining/pomo.total);
+  document.getElementById('pomoFill').style.strokeDashoffset = offset;
+  document.getElementById('pomoLabel').textContent = MODES[pomo.mode].label;
+  document.getElementById('pomoCycle').textContent = 'Sesión '+(pomo.cyclePos+1)+' de 4';
+}
+
+function updateDots() {
+  document.querySelectorAll('.pomo-dot').forEach((dot,i) => {
+    dot.classList.remove('done','active');
+    if (i < pomo.cyclePos)        dot.classList.add('done');
+    else if (i === pomo.cyclePos) dot.classList.add('active');
+  });
+}
+
+function addLogEntry(isBreak) {
+  const empEl = document.getElementById('logEmpty');
+  if (empEl) empEl.remove();
+  const body = document.getElementById('logBody');
+  const now  = new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+  const num  = (state.sessions||[]).filter(s=>s.type==='focus'&&s.date===dateKey()).length;
+  const row  = document.createElement('div'); row.className = 'session-row';
+  row.innerHTML = '<div class="s-dot'+(isBreak?' break':'')+'"></div>'
+    +'<div class="s-text">'+(isBreak ? 'Pausa completada' : 'Pomodoro #'+num+' completado · '+MODES.focus.mins+' min')+'</div>'
+    +'<div class="s-time">'+now+'</div>';
+  body.insertBefore(row, body.firstChild);
+}
+
+function flashCard() {
+  const c = document.getElementById('pomodoroCard');
+  c.style.boxShadow = '0 0 50px rgba(48,218,138,0.5), 0 8px 24px rgba(0,0,0,0.45)';
+  setTimeout(function(){ c.style.boxShadow=''; }, 900);
+}
+
+function beep() {
+  try {
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = 'sine'; osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.25, ctx.currentTime+0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.9);
+    osc.start(ctx.currentTime); osc.stop(ctx.currentTime+0.9);
+  } catch(e) {}
+}
+
+function fmt(m) { return m>=60 ? Math.floor(m/60)+'h'+(m%60?' '+(m%60)+'min':'') : m+'min'; }
+
+function renderPomoStats() {
+  const dayMins = todayFocusMins(), totalMins = state.totalFocusMins||0;
+  document.getElementById('pomoDayTime').textContent   = dayMins   ? fmt(dayMins)   : '0min';
+  document.getElementById('pomoTotalTime').textContent = totalMins ? fmt(totalMins) : '0h';
+  document.getElementById('pomoCount').textContent     = pomo.completedTotal;
+  document.getElementById('totalHours').textContent    = totalMins ? fmt(totalMins) : '0h';
+  document.getElementById('allPomodoros').textContent  = pomo.completedTotal;
+  const todaySess = (state.sessions||[]).filter(s=>s.date===dateKey()&&s.type==='focus');
+  document.getElementById('avgToday').textContent = todaySess.length ? fmt(Math.round(dayMins/todaySess.length)) : '0min';
+  document.getElementById('streakDays').textContent = calcStreak();
+}
+
+function calcStreak() {
+  const days = [];
+  (state.sessions||[]).filter(s=>s.type==='focus').forEach(s=>{ if(days.indexOf(s.date)<0) days.push(s.date); });
+  days.sort().reverse();
+  if (!days.length) return 0;
+  let streak=0, dt=new Date(); dt.setHours(0,0,0,0);
+  for (let i=0;i<days.length;i++) {
+    const exp = dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+    if (days[i]===exp) { streak++; dt.setDate(dt.getDate()-1); }
+    else break;
+  }
+  return streak;
+}
+
+function restoreLog() {
+  const today = dateKey();
+  const todaySess = (state.sessions||[]).filter(s=>s.date===today&&s.type==='focus');
+  if (!todaySess.length) return;
+  const empEl = document.getElementById('logEmpty');
+  if (empEl) empEl.remove();
+  const body = document.getElementById('logBody');
+  for (let i=todaySess.length-1;i>=0;i--) {
+    const s=todaySess[i];
+    const row = document.createElement('div'); row.className = 'session-row';
+    row.innerHTML = '<div class="s-dot"></div>'
+      +'<div class="s-text">Pomodoro #'+(i+1)+' completado · '+s.mins+' min</div>'
+      +'<div class="s-time">'+(s.time||'')+'</div>';
+    body.appendChild(row);
+  }
+}
+
+document.getElementById('logDate').textContent =
+  new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
+
+// ══════════════════════════════════════════════════════
+//  PLAN RENDERING
+// ══════════════════════════════════════════════════════
+const PRIO_LABELS = {1:'Esencial',2:'Importante',3:'Bonus'};
+const WEEKDAYS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+function todayStr() {
+  const t = new Date();
+  return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+}
+function getTodayNum()   { const f=PLAN.find(function(p){return p.date===todayStr();}); return f?f.day:null; }
+function countTasks()    { return Object.values(state.tasks).filter(Boolean).length; }
+function countDone()     { return Object.values(state.dayDone).filter(Boolean).length; }
+function getDaysLeft()   { const e=new Date('2026-06-15T00:00:00'),n=new Date(); n.setHours(0,0,0,0); return Math.max(0,Math.ceil((e-n)/86400000)); }
+function getTotalTasks() { return PLAN.reduce(function(s,d){return s+d.tasks.length;},0); }
+function getProgress()   { const t=getTotalTasks(); return t?Math.round(countTasks()/t*100):0; }
+
+let selectedDay = null;
+
+function renderCalendar() {
+  const grid = document.getElementById('calendarGrid');
+  const todayNum = getTodayNum();
+  grid.innerHTML = '';
+  PLAN.forEach(function(d) {
+    const isDone   = !!state.dayDone[d.day];
+    const isToday  = d.day === todayNum;
+    const isExam   = d.day === 15;
+    const isActive = d.day === selectedDay;
+    const doneCount = d.tasks.filter(function(_,i){return state.tasks[d.day+'-'+i];}).length;
+    const pct = d.tasks.length ? Math.round(doneCount/d.tasks.length*100) : 0;
+    const dateObj = new Date(d.date+'T12:00:00');
+    const weekday = WEEKDAYS[dateObj.getDay()];
+    const chip = isDone ? 'Hecho ✓' : isExam ? '¡Examen!' : isToday ? 'Hoy' : 'Día '+d.day;
+    const card = document.createElement('div');
+    card.className = 'day-card'+(isDone?' done':'')+(isExam?' exam-day':'')+(isToday?' today-card':'')+(isActive?' active':'');
+    card.onclick = function(){ openPanel(d.day); };
+    card.innerHTML = '<div class="day-done-icon">✓</div>'
+      +'<div class="day-weekday">'+weekday+'</div>'
+      +'<div class="day-num">'+d.day+'</div>'
+      +'<div class="day-chip">'+chip+'</div>'
+      +'<div class="day-topic">'+d.topic+'</div>'
+      +(d.tasks.length?'<div class="day-sub">'+doneCount+'/'+d.tasks.length+' · '+d.totalTime+'</div>':'')
+      +'<div class="day-progress"><div class="day-progress-fill" style="width:'+pct+'%"></div></div>';
+    grid.appendChild(card);
+  });
+}
+
+function renderStats() {
+  document.getElementById('statDaysLeft').textContent = getDaysLeft();
+  document.getElementById('statDone').textContent     = countDone();
+  document.getElementById('statTasks').textContent    = countTasks();
+  const pct = getProgress();
+  document.getElementById('pct').textContent          = pct+'%';
+  document.getElementById('progressFill').style.width = pct+'%';
+}
+
+function openPanel(dayNum) {
+  selectedDay = dayNum;
+  const d = PLAN.find(function(p){return p.day===dayNum;}); if (!d) return;
+  document.getElementById('dpTitle').textContent   = d.label+' · '+d.topic;
+  document.getElementById('dpMeta').textContent    = d.subtitle;
+  document.getElementById('dpTimeVal').textContent = 'Tiempo estimado: '+d.totalTime;
+  const btn = document.getElementById('btnDone');
+  btn.textContent = state.dayDone[dayNum] ? '↩ Desmarcar' : '✓ Marcar completado';
+  btn.className   = state.dayDone[dayNum] ? 'det-btn det-btn-undone' : 'det-btn det-btn-done';
+
+  const tl = document.getElementById('dpTasks'); tl.innerHTML='';
+  d.tasks.forEach(function(t,i){
+    const key=dayNum+'-'+i, checked=!!state.tasks[key];
+    const li=document.createElement('li'); li.className='task-item'+(checked?' checked':'');
+    li.onclick=function(){toggleTask(dayNum,i,li);};
+    li.innerHTML='<div class="task-check"></div><div class="task-content">'
+      +'<div class="task-meta">'
+      +'<span class="prio-chip prio-'+t.priority+'">'+PRIO_LABELS[t.priority]+'</span>'
+      +(t.time!=='—'?'<span class="time-chip">'+t.time+'</span>':'')
+      +'</div><div class="task-text">'+t.text+'</div></div>';
+    tl.appendChild(li);
+  });
+  document.getElementById('dpTip').innerHTML = d.tip;
+
+  const fl = document.getElementById('dpFiles'); fl.innerHTML='';
+  const tagLabel={teoria:'Teoría',ejercicios:'Ejercicios',soluciones:'Soluciones',practico:'Práctico'};
+  if (!d.files.length) {
+    fl.innerHTML='<li class="file-item"><span class="file-icon">🎯</span>Sin archivos específicos hoy</li>';
+  } else {
+    d.files.forEach(function(f){
+      const li=document.createElement('li'); li.className='file-item';
+      li.innerHTML='<span class="file-icon">📄</span><span>'+f.name+'</span><span class="file-tag tag-'+f.tag+'">'+tagLabel[f.tag]+'</span>';
+      fl.appendChild(li);
+    });
+  }
+  document.getElementById('detailPanel').classList.add('visible');
+  document.getElementById('detailPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+  renderCalendar();
+}
+
+function closePanel() {
+  selectedDay=null;
+  document.getElementById('detailPanel').classList.remove('visible');
+  renderCalendar();
+}
+
+function toggleTask(dayNum,idx,li) {
+  const key=dayNum+'-'+idx;
+  state.tasks[key]=!state.tasks[key];
+  li.classList.toggle('checked',!!state.tasks[key]);
+  saveState(state); renderStats(); renderCalendar();
+}
+
+function toggleDayDone() {
+  if (selectedDay===null) return;
+  state.dayDone[selectedDay]=!state.dayDone[selectedDay];
+  const btn=document.getElementById('btnDone');
+  btn.textContent = state.dayDone[selectedDay]?'↩ Desmarcar':'✓ Marcar completado';
+  btn.className   = state.dayDone[selectedDay]?'det-btn det-btn-undone':'det-btn det-btn-done';
+  saveState(state); renderCalendar(); renderStats();
+}
+
+// ══════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════
+updateDisplay(); updateDots(); renderPomoStats(); restoreLog();
+renderCalendar(); renderStats();
+const todayNum = getTodayNum();
+if (todayNum) openPanel(todayNum);
+</script>
+</body>
+</html>
